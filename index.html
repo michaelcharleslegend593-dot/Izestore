@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Izestore | iPhones & Accessories</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">IZE<span>STORE.</span></div>
+
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#products">iPhones</a>
+    <a href="#accessories">Accessories</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="cart-btn" onclick="toggleCart()">
+      Cart (<span id="cart-count">0</span>)
+    </button>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <small>WELCOME TO IZESTORE</small>
+    <h1>Upgrade Your World.</h1>
+    <p>Discover premium iPhones and quality phone accessories at great prices. Your next favourite device is waiting.</p>
+    <a href="#products" class="primary-btn">Shop Collection →</a>
+  </div>
+
+  <img src="images/banner.png" alt="iPhone">
+</section>
+
+<section class="section" id="products">
+  <div class="section-heading">
+    <h2>Explore Our Collection</h2>
+    <p>Find the perfect device and accessories for you.</p>
+  </div>
+
+  <input type="text" id="search" class="search-box"
+  placeholder="Search products..." oninput="filterProducts()">
+
+  <div class="categories">
+    <button class="category-btn active" onclick="setCategory('all',this)">All Products</button>
+    <button class="category-btn" onclick="setCategory('iphone',this)">iPhones</button>
+    <button class="category-btn" onclick="setCategory('accessory',this)">Accessories</button>
+  </div>
+
+  <div class="products" id="product-list">
+
+    <div class="product" data-category="iphone">
+      <img src="images/Iphone15.png" alt="iPhone 15 Pro Max">
+      <h3>iPhone 15 Pro Max</h3>
+      <p>₦1,450,000</p>
+      <button onclick="addToCart('iPhone 15 Pro Max',1450000)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-category="iphone">
+      <img src="images/Iphone152.png" alt="iPhone 15">
+      <h3>iPhone 15</h3>
+      <p>₦950,000</p>
+      <button onclick="addToCart('iPhone 15',950000)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-category="iphone">
+      <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500" alt="iPhone 14 Pro">
+      <h3>iPhone 14 Pro</h3>
+      <p>₦850,000</p>
+      <button onclick="addToCart('iPhone 14 Pro',850000)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-category="iphone">
+      <img src="https://images.unsplash.com/photo-1591337676887-a217a6970a8a?w=500" alt="iPhone 13">
+      <h3>iPhone 13</h3>
+      <p>₦650,000</p>
+      <button onclick="addToCart('iPhone 13',650000)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-category="accessory" id="accessories">
+      <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500" alt="Earbuds">
+      <h3>Wireless Earbuds</h3>
+      <p>₦35,000</p>
+      <button onclick="addToCart('Wireless Earbuds',35000)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-category="accessory">
+      <img src="images/charger.jpg" alt="Charger">
+      <h3>Fast Charger</h3>
+      <p>₦20,000</p>
+      <button onclick="addToCart('Fast Charger',20000)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-category="accessory">
+      <img src="https://images.unsplash.com/photo-1601972599720-36938d4ecd31?w=500" alt="Phone case">
+      <h3>Premium Phone Case</h3>
+      <p>₦12,000</p>
+      <button onclick="addToCart('Premium Phone Case',12000)">Add to Cart</button>
+    </div>
+
+    <div class="product" data-category="accessory">
+      <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500" alt="Headphones">
+      <h3>Wireless Headphones</h3>
+      <p>₦45,000</p>
+      <button onclick="addToCart('Wireless Headphones',45000)">Add to Cart</button>
+    </div>
+
+    <div class="no-products" id="no-products">
+      No matching products found.
+    </div>
+
+  </div>
+</section>
+
+<section class="promo">
+  <h2>It's Time for an Upgrade.</h2>
+  <p>Shop your favourite devices and accessories at Izestore.</p>
+  <a href="#products" class="primary-btn">Explore Products</a>
+</section>
+
+<section class="section" id="about">
+  <div class="section-heading">
+    <h2>Why Shop With Izestore?</h2>
+    <p>We make shopping for your favourite gadgets easier.</p>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <h2>📱</h2>
+      <h3>Quality Products</h3>
+      <p>Shop our selection of phones and accessories.</p>
+    </div>
+
+    <div class="feature">
+      <h2>💳</h2>
+      <h3>Easy Ordering</h3>
+      <p>Place your orders conveniently through WhatsApp.</p>
+    </div>
+
+    <div class="feature">
+      <h2>🚚</h2>
+      <h3>Delivery</h3>
+      <p>Contact us to arrange your delivery.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="logo">IZE<span>STORE.</span></div>
+  <p>Your trusted destination for iPhones and accessories.</p>
+  <p>Have questions or want to order?</p>
+  <a href="https://wa.me/2340000000000">Chat with us on WhatsApp</a>
+  <p>© 2026 Izestore. All Rights Reserved.</p>
+</footer>
+
+<div class="cart-panel" id="cart-panel">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="close-cart" onclick="toggleCart()">×</button>
+  </div>
+
+  <div id="cart-items"></div>
+
+  <div class="cart-total">
+    Total: ₦<span id="cart-total">0</span>
+  </div>
+
+  <button class="checkout" onclick="checkout()">
+    Order via WhatsApp
+  </button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
